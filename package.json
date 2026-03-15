@@ -1,0 +1,25 @@
+{
+  "name": "chat-document-response",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "docker-compose": "docker compose up -d --wait",
+    "start": "node --experimental-strip-types --env-file .env src/index.ts",
+    "dev": "node --experimental-strip-types --no-warnings --env-file .env --watch src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@langchain/community": "^1.1.23",
+    "@langchain/core": "^1.1.32",
+    "@langchain/openai": "^1.2.13",
+    "langchain": "^1.2.32",
+    "neo4j-driver": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0"
+  }
+}
