@@ -21,9 +21,17 @@ Pergunta → similaritySearch → contexto → LLM → resposta
 - Node.js 22+
 - Docker
 
+## Instalação
+
+```bash
+git clone https://github.com/JeisonSilva/chat-document-response.git
+cd chat-document-response
+npm install
+```
+
 ## Configuração
 
-Copie o `.env` e preencha as variáveis:
+Copie o `.env.example` e preencha as variáveis:
 
 ```env
 NEO4J_URI=bolt://localhost:7687
@@ -41,12 +49,6 @@ NLP_MODEL=nvidia/nemotron-3-nano-30b-a3b:free
 
 > A chave da API pode ser obtida em [openrouter.ai/keys](https://openrouter.ai/keys)
 
-## Instalação
-
-```bash
-npm install
-```
-
 ## Uso
 
 ### 1. Subir a infraestrutura (Neo4j)
@@ -57,7 +59,7 @@ npm run infra:up
 
 ### 2. Ingerir os PDFs
 
-Coloque os arquivos `.pdf` na pasta `4Domingo/` e execute:
+Coloque os arquivos `.pdf` na pasta `pdfs/` e execute:
 
 ```bash
 npm run dev
@@ -83,7 +85,7 @@ npm run consultar "O que é o ato penitencial?"
 src/
 ├── index.ts              # Ingestão: carrega PDFs e popula o Neo4j
 ├── consultarPdf.ts       # Consulta: recebe pergunta e retorna resposta
-├── LeitorPdfLoader.ts    # Carrega os PDFs da pasta 4Domingo/
+├── LeitorPdfLoader.ts    # Carrega os PDFs da pasta pdfs/
 ├── ProcessadorDadosLlm.ts # Divide os documentos em chunks
 ├── EmbeddingsTransformers.ts # Geração de embeddings com HuggingFace
 ├── StoreDataBase.ts      # Persiste os documentos no Neo4j

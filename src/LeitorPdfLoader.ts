@@ -7,7 +7,7 @@ export class LeitorPdfLoader{
     private _pathFile: string
 
     constructor(){
-        this._pathFile = "./4Domingo/"
+        this._pathFile = "./pdfs/"
 
         
     }
